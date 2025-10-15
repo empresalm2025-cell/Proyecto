@@ -1,0 +1,237 @@
+/* General */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f7f9; /* Fondo ligero para mejor contraste */
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #007bff;
+    color: white;
+    padding: 15px 30px;
+    /* Asegura que el header siempre esté al frente */
+    z-index: 1000;
+}
+
+/* Logo */
+.logo img {
+    height: 50px;
+}
+
+/* Navegación */
+.nav-bar {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-bar a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: background-color 0.3s;
+}
+
+.nav-bar a:hover {
+    background-color: #0056b3;
+}
+
+/* Ícono de usuario */
+.user-icon img {
+    height: 60px;
+    width: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    cursor: pointer;
+    border: 3px solid white; /* Borde para resaltarlo */
+}
+
+.horario-container {
+    padding: 20px; /* Reducido para móviles */
+    max-width: 1200px; /* Aumentado el ancho máximo */
+    margin: 20px auto;
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    overflow-x: auto; /* IMPORTANTE: Permite el scroll horizontal para la tabla */
+}
+
+/* Estilos para Formularios */
+.register-container,
+.login-container {
+    max-width: 400px;
+    margin: 40px auto; /* Margen ajustado */
+    padding: 25px 30px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+}
+
+.register-container h2,
+.login-container h2 {
+    margin-bottom: 15px;
+    color: #007bff;
+}
+
+.register-container label {
+    text-align: left;
+    font-weight: bold;
+    color: #333;
+}
+
+.register-container input,
+.login-container input {
+    padding: 10px 12px;
+    border: 1.5px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+.register-container input:focus,
+.login-container input:focus {
+    border-color: #007bff;
+    outline: none;
+}
+
+.register-container button,
+.login-container button {
+    padding: 12px;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    font-weight: bold;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    text-transform: uppercase;
+    margin-top: 10px;
+}
+
+.register-container button:hover,
+.login-container button:hover {
+    background-color: #0056b3;
+}
+
+#error, .success, #feedback {
+    margin-top: 10px;
+    font-weight: 600;
+    padding: 8px;
+    border-radius: 4px;
+}
+
+.error {
+    color: #d93025;
+    background-color: #fde8e8;
+}
+
+.success {
+    color: #188038;
+    background-color: #e6ffe8;
+}
+.tabla-horarios {
+    /* NO TOCAR width: 100% - el contenedor gestiona el scroll */
+    width: 100%; 
+    border-collapse: collapse;
+    min-width: 700px; /* Establece un ancho mínimo para que la tabla no se colapse */
+}
+
+.tabla-horarios th,
+.tabla-horarios td {
+    border: 1px solid #ccc;
+    padding: 10px; /* Reducido ligeramente */
+    text-align: center;
+    vertical-align: top;
+}
+
+.tabla-horarios th {
+    background-color: #007bff;
+    color: white;
+    font-size: 0.9em;
+}
+
+/* Estilo para inputs y textareas dentro de la tabla */
+.tabla-horarios input,
+.tabla-horarios textarea {
+    width: 100%;
+    border: none;
+    outline: none;
+    text-align: center;
+    font: inherit;
+    background: #fff;
+    resize: none;
+    box-sizing: border-box; /* Asegura que el padding no desborde el ancho */
+}
+
+@media (max-width: 768px) {
+    
+    /* 1. Header y Navegación */
+    header {
+        flex-direction: column; /* Apila el logo y los elementos */
+        padding: 15px 15px;
+        align-items: flex-start; /* Alinea los elementos a la izquierda en móvil */
+    }
+
+    .nav-bar {
+        width: 100%;
+        flex-direction: column; /* Apila los enlaces uno debajo del otro */
+        gap: 0;
+        margin-top: 10px;
+    }
+
+    .nav-bar a {
+        padding: 10px;
+        text-align: left;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    }
+    
+    .nav-bar a:last-child {
+        border-bottom: none;
+    }
+
+    /* Ocultar temporalmente el ícono de usuario o moverlo */
+    .user-icon {
+        position: absolute; /* Posiciona el ícono fuera del flujo normal */
+        top: 10px;
+        right: 15px;
+    }
+
+    .user-icon img {
+        height: 45px;
+        width: 45px;
+    }
+
+    /* 2. Contenedor de Horarios */
+    .horario-container {
+        padding: 10px;
+        /* El overflow-x: auto mantiene el scroll horizontal para la tabla */
+    }
+
+    /* 3. Formularios */
+    .register-container,
+    .login-container {
+        margin: 20px 10px; /* Menos margen en los lados */
+        padding: 20px;
+    }
+
+    .register-container h2,
+    .login-container h2 {
+        font-size: 1.5em;
+    }
+
+    /* 4. Tabla (ya manejada con min-width y overflow-x) */
+    .tabla-horarios th,
+    .tabla-horarios td {
+        padding: 8px 5px; /* Reduce el padding para ganar espacio */
+        font-size: 0.85em;
+    }
+}

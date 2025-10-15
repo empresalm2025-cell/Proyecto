@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Página de inicio de sesión</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <form action="login.php" method="POST" class="login-container">
+    <h2>Iniciar sesión</h2>
+
+    <input type="text" name="username" placeholder="Nombre de usuario" required>
+    <input type="password" name="password" placeholder="Contraseña" required>
+    <button type="submit">Ingresar</button>
+
+    <div id="feedback"></div>
+
+    <p style="margin-top: 10px; font-size: 14px;">
+      ¿No tenés una cuenta?
+      <a href="register.html" style="color: #007bff; text-decoration: none;">Registrate</a>
+    </p>
+  </form>
+
+  <script>
+    const feedback = document.getElementById("feedback");
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("error")) {
+      feedback.textContent = params.get("error");
+      feedback.className = "error";
+    } else if (params.has("success")) {
+      feedback.textContent = params.get("success");
+      feedback.className = "success";
+    }
+  </script>
+
+</body>
+</html>

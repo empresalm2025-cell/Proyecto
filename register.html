@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Register</title>
+  <link rel="stylesheet" href="styles.css"> <!-- Tu CSS global -->
+</head>
+<body>
+
+  <form id="registerForm" action="register.php" method="POST" class="register-container">
+    <h2>Register</h2>
+
+    <label for="username">Username:</label>
+    <input type="text" id="username" name="username" required />
+
+    <label for="password">Password:</label>
+    <input type="password" id="password" name="password" required />
+
+    <button type="submit">Submit</button>
+    
+    <div id="feedback" class="error"></div>
+  </form>
+
+  <script>
+    // Access the form and feedback elements
+    const form = document.getElementById('registerForm');
+    const feedback = document.getElementById('feedback');
+
+    // Add an event listener for form submission
+    form.addEventListener('submit', function(event) {
+      event.preventDefault(); // Prevent actual form submission
+
+      // Get values from inputs
+      const username = document.getElementById('username').value;
+      const password = document.getElementById('password').value;
+
+      // === USERNAME VALIDATION ===
+      const hasLetter = /[a-zA-Z]/.test(username);
+      const hasNumber = /[0-9]/.test(username);
+
+      if (!hasLetter || !hasNumber) {
+        feedback.textContent = "Username must contain at least one letter and one number.";
+        feedback.className = "error";
+        return;
+      }
+
+      // === PASSWORD VALIDATION ===
+      const hasLowercase = /[a-z]/.test(password);
+      const hasUppercase = /[A-Z]/.test(password);
+      const hasDigit = /[0-9]/.test(password);
+      const hasSpecialChar = /[!@#\$%\^&\*\(\)_\+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+
+      if (!hasLowercase || !hasUppercase || !hasDigit || !hasSpecialChar) {
+        feedback.textContent = "Password must include uppercase, lowercase, number, and special character.";
+        feedback.className = "error";
+        return;
+      }
+
+      // Valid input
+      feedback.textContent = "Form submitted successfully!";
+      feedback.className = "success";
+      form.submit(); // Submit the form if everything is valid
+    });
+  </script>
+
+</body>
+</html>

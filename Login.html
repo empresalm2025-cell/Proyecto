@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Page</title>
+  <link rel="stylesheet" href="styles.css"> <!-- Este es tu CSS general -->
+</head>
+<body>
+
+  <form action="login.php" method="POST" class="login-container">
+    <h2>Login</h2>
+
+    <input type="text" name="username" placeholder="Username" required>
+    <input type="password" name="password" placeholder="Password" required>
+    <button type="submit">Login</button>
+
+    <!-- Feedback message area -->
+    <div id="feedback"></div>
+
+    <!-- Comentario con link a registro -->
+    <p style="margin-top: 10px; font-size: 14px;">
+      YOU DON´T HAVE AN ACCOUNT?
+      <a href="register.html" style="color: #007bff; text-decoration: none;">Registrate</a>
+    </p>
+  </form>
+
+  <script>
+    // Mostrar mensajes de feedback por parámetro en la URL
+    const feedback = document.getElementById("feedback");
+    const params = new URLSearchParams(window.location.search);
+
+    if (params.has("error")) {
+      feedback.textContent = params.get("error");
+      feedback.className = "error";
+    } else if (params.has("success")) {
+      feedback.textContent = params.get("success");
+      feedback.className = "success";
+    }
+  </script>
+
+</body>
+</html>
